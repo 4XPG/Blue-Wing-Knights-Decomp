@@ -1,0 +1,1 @@
+struct Bigint { struct Bigint *next; int k; }; struct ReentB { char pad[0x4c]; struct Bigint **freelist; }; void _Bfree(struct ReentB *r, struct Bigint *p) { struct Bigint **list; int k; if(p==0)return; k=p->k; list=r->freelist; p->next=list[k]; list[k]=p; }

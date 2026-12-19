@@ -1,0 +1,2 @@
+extern s32 SFBUF_GetTermFlg(s32,s32); s32 sfmps_GetTermDst(s32 a) { s32 *p=(s32 *)(a+0x1AE4); s32 x=SFBUF_GetTermFlg(a,p[6]); s32 y=SFBUF_GetTermFlg(a,p[5]); s32 z=SFBUF_GetTermFlg(a,p[7]); return (x&y)&z; }
+extern s32 SFCON_IsEndcodeSkip(void); extern s32 SFCON_IsSystemEndcodeSkip(s32); s32 sfmps_IsEffectiveEndcode(s32 a,s32 b) { if (b != 0x80000) return 0; if (SFCON_IsEndcodeSkip()) return 0; if (SFCON_IsSystemEndcodeSkip(a)) return 0; return 1; }

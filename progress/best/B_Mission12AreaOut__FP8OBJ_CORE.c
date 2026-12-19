@@ -1,0 +1,1 @@
+int B_Mission12AreaOut(struct OBJ_CORE *pCore) { float a=*(float*)((char*)pCore+0x90); float zero=0.0f; if(a<zero)a=-a; struct dzsxy { float x; float y; float z; }; float b=((struct dzsxy*)((char*)pCore+0x90))->z; if(b<zero)b=-b; float lim=17600.0f; if(a<lim && b<lim)return 0; lim=20800.0f; if(a<lim && b<lim)return 1; return 2; }

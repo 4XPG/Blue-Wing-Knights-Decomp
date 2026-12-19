@@ -1,0 +1,1 @@
+extern s32 _printf(s32,s64*); void kprintf(s32 fmt,s64 a1,s64 a2,s64 a3,s64 a4,s64 a5,s64 a6,s64 a7){ s64 args[7]; args[0]=a1;args[1]=a2;args[2]=a3;args[3]=a4;args[4]=a5;args[5]=a6;args[6]=a7; _printf(fmt,args); }

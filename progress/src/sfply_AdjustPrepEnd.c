@@ -1,0 +1,1 @@
+extern void sfply_FixAvPlay(void*); extern void sfply_AdjustSyncMode(void*); extern s32 sfply_AdjustEtrg(void*); s32 sfply_AdjustPrepEnd(void*a){sfply_FixAvPlay(a);sfply_AdjustSyncMode(a);return sfply_AdjustEtrg(a);}

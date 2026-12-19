@@ -1,0 +1,1 @@
+extern s32 SFSET_GetCond(s32,s32); extern s32 SFTRN_GetPrepFlg(s32,s32); extern s32 SFTRN_GetTermFlg(s32,s32); s32 sfply_IsPrepEnd(void *arg0){s32 x=1,y=1,t;if(SFSET_GetCond((s32)arg0,5)){t=SFTRN_GetPrepFlg((s32)arg0,6);x=t|SFTRN_GetTermFlg((s32)arg0,6);}if(SFSET_GetCond((s32)arg0,6)){t=SFTRN_GetPrepFlg((s32)arg0,7);y=t|SFTRN_GetTermFlg((s32)arg0,7);}return x&&y;}

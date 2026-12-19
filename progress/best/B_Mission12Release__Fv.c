@@ -1,0 +1,1 @@
+extern void dzMemoryManageFree(struct DZS_MEMORY_MANAGER *, void *); extern void B_Mission12DemoRelease(void); extern char D_01E57190[]; void B_Mission12Release(void) { int i; for(i=0;i<5;i++){void *p=*(void**)(D_01E57190+i*8+4); if(p) dzMemoryManageFree((struct DZS_MEMORY_MANAGER*)0x4B32D8,p);} B_Mission12DemoRelease(); }

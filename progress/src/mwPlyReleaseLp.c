@@ -1,0 +1,4 @@
+extern int MWSFD_IsEnableHndl(void); extern int MWSFSVM_Error(void *, int); extern int mwPlySetSeamlessLp(void *, int); extern int mwPlyReleaseSeamless(void *); extern int mwPlyLinkStm(void *, int); extern int LSC_Stop(int); extern int mwPlyEntryAfs(void *, int, int); extern int mwPlyStartSeamless(void *); extern char D_004809A0[16], D_004809D0[16], D_00480A70[16];
+int mwPlyReleaseLp(void *p) { if (!MWSFD_IsEnableHndl()) return MWSFSVM_Error(D_004809A0,0); mwPlySetSeamlessLp(p,0); return mwPlyReleaseSeamless(p); }
+int mwPlyReleaseSeamless(void *p) { if (!MWSFD_IsEnableHndl()) return MWSFSVM_Error(D_004809D0,0); return mwPlyLinkStm(p,0); }
+void mwPlyStartAfsLp(void *p,int a,int b) { if (!MWSFD_IsEnableHndl()) { MWSFSVM_Error(D_00480A70,0); return; } LSC_Stop(*(int *)((char *)p+0x4c)); mwPlyEntryAfs(p,a,b); mwPlySetSeamlessLp(p,1); mwPlyStartSeamless(p); }

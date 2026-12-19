@@ -1,0 +1,83 @@
+# name: Your game name here!
+sha1: 0561474bc702f1fc3df3869d90a771cee31e2245
+options:
+  disassemble_all: True
+  auto_decompile_empty_functions: False
+  basename: game.elf
+  target_path: baserom.bin
+  elf_path: build/game.elf.elf
+  base_path: .
+  platform: ps2
+  compiler: EEGCC
+
+  gp_value: 0x004BA8F0
+  # ld_gp_expression:
+
+  # asm_path: asm
+  # src_path: src
+  # build_path: build
+
+  ld_script_path: game.elf.ld
+  ld_dependencies: True
+  ld_wildcard_sections: True
+  ld_bss_contains_common: True
+
+  create_asm_dependencies: True
+
+  find_file_boundaries: False
+
+  o_as_suffix: True
+
+  symbol_addrs_path:
+    - symbol_addrs.txt
+  reloc_addrs_path:
+    - reloc_addrs.txt
+
+  # undefined_funcs_auto_path: undefined_funcs_auto.txt
+  # undefined_syms_auto_path: undefined_syms_auto.txt
+
+  extensions_path: tools/splat_ext
+
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+  named_regs_for_c_funcs: False
+
+  section_order:
+    - .text
+    # - .vutext
+    - .data
+    # - .vudata
+    - .rodata
+    - .gcc_except_table
+    - .lit8
+    - .lit4
+    - .sdata
+    - .sbss
+    - .bss
+    # - .vubss
+
+  auto_link_sections:
+    - .data
+    # - .vudata
+    - .rodata
+    - .gcc_except_table
+    - .lit8
+    - .lit4
+    - .sdata
+    - .sbss
+    - .bss
+    # - .vubss
+
+segments:
+  - name: cod
+    type: code
+    start: 0x000000
+    vram: 0x00100000
+    bss_size: 0x0
+    subalign: null
+    subsegments:
+      - [0x000000, c, cod]
+  - [0x3B3180]

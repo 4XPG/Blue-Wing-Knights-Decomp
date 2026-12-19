@@ -1,0 +1,1 @@
+s32 strncmp(const char *a, const char *b, s32 n) { if (n == 0) return 0; for (;;) { unsigned char x = *a; unsigned char y = *b; if (x != y) return (s32)x-(s32)y; if (x == 0) return 0; a++; b++; n--; if (n == 0) return 0; } }

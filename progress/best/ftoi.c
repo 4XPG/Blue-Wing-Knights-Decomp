@@ -1,0 +1,1 @@
+s64 ftoi(s64 arg0){ s64 e=((u64)(arg0*2)>>53)-0x433; u64 m; u64 q; u64 r; if(e < -0x35) { return 0; } if(e>=13) { return 0x270f; } m=((u64)(arg0<<12)>>12)|0x400000000000ULL; if(e<0) { s64 shift=(0-e)-2; q=m>>shift; if((q&3)!=3) r=q>>2; else r=(q>>2)+1; } else { r=m<<e; } return (s32)r; }

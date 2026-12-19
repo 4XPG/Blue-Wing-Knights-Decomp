@@ -1,0 +1,7 @@
+extern unsigned int strlen(const char *); extern void *memcpy(void *,const void *,unsigned int); extern char D_00778200[];
+void mceStorePwd(char *arg0) { unsigned int n; char *src; if(arg0){ src=(char *)((unsigned int)D_00778200|0x20000000); if(strlen(src)>=0x400)n=0x3ff; else n=strlen(src); memcpy(arg0,src,n); arg0[n]=0; } }
+extern int PollSema(int); extern int SignalSema(int); extern int sceSifCallRpc(void *,int,int,void *,int,void *,int,int,int); extern int D_00417158,D_0041715C; extern char D_00777C40[],D_00777CC0[],D_00779200[];
+int sceMcFlush(int arg0) { int r; if(*(int *)(D_00777C40+0x24)==0)return -100; if(PollSema(D_0041715C)<0)return -200; *(int *)D_00777CC0=arg0; r=sceSifCallRpc(D_00777C40,10,1,D_00777CC0,0x30,D_00779200,4,0,0); if(r==0)D_00417158=10; else SignalSema(D_0041715C); return r; }
+extern char D_00779240[],D_00779290[],D_00779480[];
+int scePadInit2(void) { int *p; int i; p=(int *)(D_00779290+0x84); for(i=0;i<4;i++,p+=7){p[-29]=0;p[-27]=0;p[-28]=0;p[-1]=0;p[1]=0;p[0]=0;} *(int *)(D_00779480-0x6b80)=0x10; *(int *)(D_00779480+0x10)=0; if(sceSifCallRpc(D_00779240,1,0,D_00779480,0x80,D_00779480,0x80,0,0)>=0)return *(int *)(D_00779480+0xc); return 0; }
+int scePadPortClose(int arg0,int arg1) { int *active; active=(int *)(D_00779290+arg0*0x70+arg1*0x1c+0x10); if(!*active)return 0; *(int *)(D_00779480-0x6b80)=14; *(int *)(D_00779480+4)=arg0; *(int *)(D_00779480+8)=arg1; *(int *)(D_00779480+0x10)=1; if(sceSifCallRpc(D_00779240,1,0,D_00779480,0x80,D_00779480,0x80,0,0)>=0){*active=0;return *(int *)(D_00779480+0xc);} return 0; }

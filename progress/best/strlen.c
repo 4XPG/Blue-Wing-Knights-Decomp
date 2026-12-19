@@ -1,0 +1,1 @@
+s32 strlen(const char *str) { const char *start = str; if ((((u32)str) & 7) == 0) { while ((((*(const u64 *)str - 0x0101010101010101ULL) & ~( *(const u64 *)str) & 0x8080808080808080ULL) == 0)) str += 8; } while (*str != 0) str++; return str - start; }

@@ -1,0 +1,5 @@
+int SFD_GetSofdecHeader(void *, void *, unsigned int *); int SFH_Create(unsigned int,unsigned int); void SFH_Destroy(void *); int SFH_IsSfdHeader(void *,int *); int mwsffrm_AnalyTotalFrm(void *);
+int mwPlyGetTotalFrmNum(void *p) { int h; unsigned int n; int ok; int sfh; int r; if(SFD_GetSofdecHeader(*(void **)((char*)p+0x40),&h,&n)) goto fail; if(n<0x800U) goto fail; if(!h) goto fail; sfh=SFH_Create((unsigned)h,n); if(!sfh) goto fail; if(SFH_IsSfdHeader((void*)sfh,&ok) && ok) { r=mwsffrm_AnalyTotalFrm((void*)sfh); SFH_Destroy((void*)sfh); return r; } SFH_Destroy((void*)sfh); fail: return -1; }
+int MWSFD_IsEnableHndl(void *); void MWSFSVM_Error(void *); extern char D_0047F4A8[];
+int mwPlyGetNumSkipDisp(void *p) { int enabled=MWSFD_IsEnableHndl(p); if(enabled==0) { MWSFSVM_Error(D_0047F4A8); return 0; } return *(int*)((char*)p+0x84); }
+int MWSFD_GetLastFrmCnt(void *p) { volatile int *q=(volatile int*)p; int last=q[0x80/4]; int cur=q[0x7c/4]; int r=last+1; if(last>=cur) { r=0; if((cur^last)==0) r=last; } return r; }

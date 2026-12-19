@@ -1,0 +1,4 @@
+extern s32 sfpl2_PauseExec(s32,s32,s32); s32 SFPL2_Pause(void*a,s32 mode,s32 x){s32 r=0;switch(mode){case 1:{s32*p=(s32*)a;*(&p[0x54/4])+=1;if(*(&p[0x54/4])==mode)r=sfpl2_PauseExec((s32)a,mode,0);break;}case 0:{s32*p=(s32*)a;*(&p[0x54/4])-=1;if(*(&p[0x54/4])==0)r=sfpl2_PauseExec((s32)a,0,0);break;}case 2:if(*(s32*)((char*)a+0x48)==4)r=sfpl2_PauseExec((s32)a,mode,0);break;}return r;}
+s32 SFD_IsHnSvrWait(void*a){s32 r=1;s32 v=*(s32*)((char*)a+0x48);if((u32)(v-1)<4)r=*(s32*)((char*)a+0x44)==0;return r;}
+extern s32 SFD_IsHnSvrWait(void*); extern s32 D_0041BBB4[8]; s32 SFD_IsSvrWait(void){for(int i=0;i<8;i++){s32 p=D_0041BBB4[i];if(p&&SFD_IsHnSvrWait((void*)p)==0)return 0;}return 1;}
+extern s32 SFLIB_CheckHn(void);extern s32 SFLIB_SetErr(s32,s32);extern void sfply_ExecOne(void*);s32 SFD_ExecOne(void*a){if(SFLIB_CheckHn())return SFLIB_SetErr(0,0xFF000138);*(s32*)((char*)a+0x44)=1;sfply_ExecOne(a);return 0;}

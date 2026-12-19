@@ -1,0 +1,922 @@
+{
+ "title": "Airforce Delta: Blue Wing Knights (SLPM-65486)",
+ "platform": "ps2",
+ "image": "baserom.bin",
+ "output": "build/game.bin",
+ "sha1": "0561474bc702f1fc3df3869d90a771cee31e2245",
+ "compiler": {
+  "toolchain": "ee-gcc-2.96",
+  "flags": [
+   "-O2",
+   "-G0"
+  ],
+  "timeout": 20
+ },
+ "compiler_ranges": [
+  {
+   "start": 969232,
+   "end": 970832,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 1048576,
+   "end": 1144680,
+   "toolchain": "mwcps2-2.3.3",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 1145648,
+   "end": 1148528,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1173568,
+   "end": 1173752,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 1213060,
+   "end": 1230896,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1230896,
+   "end": 1231264,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1231264,
+   "end": 1240432,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1240432,
+   "end": 1240716,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8",
+    "-x",
+    "c++"
+   ]
+  },
+  {
+   "start": 1269632,
+   "end": 1271840,
+   "toolchain": "mwcps2-2.3.3",
+   "flags": [
+    "-O2",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 1272664,
+   "end": 1272684,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1274880,
+   "end": 1275360,
+   "toolchain": "ee-gcc-3.2",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1292192,
+   "end": 1303456,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1305984,
+   "end": 1306848,
+   "toolchain": "mwcps2-2.3.3",
+   "flags": [
+    "-O2",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 1388432,
+   "end": 1390812,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1393680,
+   "end": 1393948,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1413776,
+   "end": 1414928,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1424656,
+   "end": 1429680,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1435896,
+   "end": 1443724,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1455120,
+   "end": 1455396,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1455396,
+   "end": 1456532,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1458032,
+   "end": 1458376,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1458664,
+   "end": 1458916,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1462208,
+   "end": 1462524,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1462848,
+   "end": 1463252,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1463584,
+   "end": 1463744,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1464760,
+   "end": 1465280,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1468448,
+   "end": 1469192,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1471904,
+   "end": 1473144,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1474376,
+   "end": 1475224,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1476248,
+   "end": 1477344,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1480256,
+   "end": 1481272,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1486912,
+   "end": 1487068,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1490392,
+   "end": 1491840,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1491968,
+   "end": 1492336,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1493536,
+   "end": 1494016,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1495016,
+   "end": 1495464,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1496080,
+   "end": 1497636,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1507976,
+   "end": 1508084,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-Os",
+    "-G8",
+    "-falign-loops=8"
+   ]
+  },
+  {
+   "start": 1528096,
+   "end": 1528640,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1535128,
+   "end": 1535568,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8",
+    "-fno-gcse"
+   ]
+  },
+  {
+   "start": 1536256,
+   "end": 1536452,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1537992,
+   "end": 1538624,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1540936,
+   "end": 1541736,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1547248,
+   "end": 1547672,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1548336,
+   "end": 1549256,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1551696,
+   "end": 1552000,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1563904,
+   "end": 1564152,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1565112,
+   "end": 1565392,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G0"
+   ]
+  },
+  {
+   "start": 1576232,
+   "end": 1576328,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8",
+    "-fno-schedule-insns"
+   ]
+  },
+  {
+   "start": 1612944,
+   "end": 1613732,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1617168,
+   "end": 1617884,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1621544,
+   "end": 1624832,
+   "toolchain": "ee-gcc-3.2",
+   "flags": [
+    "-O3",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1628680,
+   "end": 1630732,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1640672,
+   "end": 1640832,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1644240,
+   "end": 1644720,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1650912,
+   "end": 1652160,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1658112,
+   "end": 1658732,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1662672,
+   "end": 1662768,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G0"
+   ]
+  },
+  {
+   "start": 1668592,
+   "end": 1668603,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O1",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1681648,
+   "end": 1683512,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1695128,
+   "end": 1696180,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 1709496,
+   "end": 1710416,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G0"
+   ]
+  },
+  {
+   "start": 1715840,
+   "end": 1722316,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 1722448,
+   "end": 1722916,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 1724016,
+   "end": 1724072,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 1725232,
+   "end": 1725632,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 1728048,
+   "end": 1728488,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 1738624,
+   "end": 1739912,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 1782368,
+   "end": 1783600,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 1790320,
+   "end": 1790444,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 1791312,
+   "end": 1791484,
+   "toolchain": "mwcps2-2.3.3",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 1875792,
+   "end": 1876696,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 2108016,
+   "end": 2108368,
+   "toolchain": "mwcps2-2.3.3",
+   "flags": [
+    "-O2",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 2130608,
+   "end": 2130840,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 2147136,
+   "end": 2147280,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 2188288,
+   "end": 2191616,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 2455856,
+   "end": 2455908,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 2460592,
+   "end": 2461148,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 2485872,
+   "end": 2487888,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 2498464,
+   "end": 2498612,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 2548352,
+   "end": 2548384,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 2550576,
+   "end": 2550656,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 2565296,
+   "end": 2566240,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 2569920,
+   "end": 2570540,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "0"
+   ]
+  },
+  {
+   "start": 2585408,
+   "end": 2586000,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 2586688,
+   "end": 2586744,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 2640176,
+   "end": 2640420,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 3173352,
+   "end": 3173664,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  },
+  {
+   "start": 3464432,
+   "end": 3465216,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O2",
+    "-G8"
+   ]
+  },
+  {
+   "start": 3751752,
+   "end": 3751868,
+   "toolchain": "ee-gcc-2.96",
+   "flags": [
+    "-O1",
+    "-G8"
+   ]
+  },
+  {
+   "start": 3763368,
+   "end": 3763812,
+   "toolchain": "ee-gcc-2.9-991111",
+   "flags": [
+    "-O2",
+    "-G0"
+   ]
+  },
+  {
+   "start": 4138480,
+   "end": 4138828,
+   "toolchain": "mwcps2-3.0.1",
+   "flags": [
+    "-O3",
+    "-sdatathreshold",
+    "8"
+   ]
+  }
+ ],
+ "gp": 4958448,
+ "big_endian": false,
+ "asm_preamble": ".include \"macro.inc\"\n.set noat\n.set noreorder\n.section .text, \"ax\"\n",
+ "as_flags": [
+  "-EL",
+  "-march=r5900",
+  "-mabi=eabi",
+  "-G0",
+  "-no-pad-sections",
+  "-I",
+  "include"
+ ],
+ "ld_flags": [
+  "-EL",
+  "--no-check-sections"
+ ],
+ "assembly": [],
+ "segments": [
+  {
+   "name": "cod",
+   "kind": "code",
+   "start": 0,
+   "end": 3879296,
+   "vram": 1048576,
+   "bss_vram": null,
+   "bss_size": 0,
+   "pieces": [],
+   "bss": []
+  }
+ ],
+ "functions": [
+  {
+   "name": "func_00100000",
+   "seg": "cod",
+   "vram": 1048576,
+   "rom": 0,
+   "asm": "asm/nonmatchings/cod/func_00100000.s"
+  }
+ ],
+ "symbols": {}
+}

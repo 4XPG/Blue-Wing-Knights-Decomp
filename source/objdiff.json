@@ -1,0 +1,14 @@
+{
+  "build_base": false,
+  "build_target": false,
+  "units": [
+    {
+      "name": "cod/func_00100000",
+      "target_path": "build/asm/nonmatchings/cod/func_00100000.o",
+      "metadata": {
+        "complete": false,
+        "source_path": null
+      }
+    }
+  ]
+}

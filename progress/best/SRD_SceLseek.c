@@ -1,0 +1,5 @@
+extern int sceIoctl(int,int,void *); extern int sceOpen(char *,int); extern int sceLseek(int,int,int); extern int sceLseek64(int,int,int); extern int sceClose(int); extern int srd_sw_lock(void); extern int srd_sw_unlock(void); extern int scePrintf(char *,int); extern int D_0042CC20[4]; extern char D_004859A0[16],D_004859C0[16],D_00485960[16],D_00485980[16],D_004859E0[16];
+int SRD_SceIoctl(int fd,int cmd,void *arg){srd_sw_lock(); int r=sceIoctl(fd,cmd,arg); if(r<0)scePrintf(D_004859A0,r); srd_sw_unlock(); return r;}
+int SRD_SceOpen(char *name,int mode){srd_sw_lock(); int r=sceOpen(name,mode); if(r<0)scePrintf(D_004859C0,r); srd_sw_unlock(); return r;}
+int SRD_SceLseek(int fd,int offset,int whence){srd_sw_lock(); int r; if(D_0042CC20[0]==1){r=sceLseek64(fd,offset,whence); if(r<0)scePrintf(D_00485960,r);}else{r=sceLseek(fd,offset,whence);if(r<0)scePrintf(D_00485980,r);}srd_sw_unlock();return r;}
+int SRD_SceClose(int fd){srd_sw_lock();int r=sceClose(fd);if(r<0)scePrintf(D_004859E0,r);srd_sw_unlock();return r;}

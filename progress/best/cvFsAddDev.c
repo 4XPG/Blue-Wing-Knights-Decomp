@@ -1,0 +1,2 @@
+extern void *addDevice(int); extern int cvFsCallUsrErrFn(void *,int,int); extern int cvFsError(void *,int); extern int D_0042CBA0[4]; extern char D_00484A10[16],D_00484A38[16],D_00484A60[16];
+void cvFsAddDev(int a,int b){ if(!a){cvFsError(D_00484A10,b);return;} if(!b){cvFsError(D_00484A38,b);return;} void *d=addDevice(b); if(!d){cvFsError(D_00484A60,0);return;} int (*f)(void*,int)=*(int(**)(void*,int))((char*)d+4); if(f) f((void*)cvFsCallUsrErrFn,0); }

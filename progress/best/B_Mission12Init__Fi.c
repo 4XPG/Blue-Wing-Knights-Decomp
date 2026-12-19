@@ -1,0 +1,1 @@
+extern long long nGameMainGetMissionInitKind__Fv(void); extern void _b_m12InitForMission__Fi(int); extern void B_Mission12DemoInit__Fi(int); void B_Mission12Init__Fi(int flag) { long long k=nGameMainGetMissionInitKind__Fv(); if ((signed char)k==0) { _b_m12InitForMission__Fi(flag); return; } B_Mission12DemoInit__Fi(flag); }

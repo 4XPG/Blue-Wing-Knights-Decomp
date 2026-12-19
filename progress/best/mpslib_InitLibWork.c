@@ -1,0 +1,1 @@
+extern s32 D_0041A268[]; extern void UTY_MemsetDword(void*,s32,s32); extern void mpslib_InitErr(void*); s32 mpslib_InitLibWork(s32 n, void *p) { s32 i; D_0041A268[0]=(s32)p; UTY_MemsetDword(p,0,((n*3)<<4)+4); mpslib_InitErr((void*)D_0041A268[0]); ((s32*)D_0041A268[0])[3]=n; if(n>0) { s32 *q=(s32*)D_0041A268[0]+4; i=n; do { i--; *q=1; q+=0x30; } while(i!=0); } return 0; }

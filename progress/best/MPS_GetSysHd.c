@@ -1,0 +1,39 @@
+/* machine draft (m2c) for ee-gcc-2.96 -O2 -G8, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 MPSLIB_CheckHn();                               /* extern */
+M2C_UNK MPSLIB_SetErr(M2C_UNK, M2C_UNK);            /* extern */
+
+void MPS_GetSysHd(s32 arg0, s32 arg1, s32 arg2) {
+    if (MPSLIB_CheckHn() != 0) {
+        MPSLIB_SetErr(0, 0xFF020202);
+        return;
+    }
+    M2C_ERROR(/* unknown instruction: ldl $v1, 0x7($s1) */);
+    M2C_ERROR(/* unknown instruction: ldr $v1, ($s1) */);
+    M2C_ERROR(/* unknown instruction: ldl $a0, 0xf($s1) */);
+    M2C_ERROR(/* unknown instruction: ldr $a0, 0x8($s1) */);
+    M2C_ERROR(/* unknown instruction: ldl $a1, 0x17($s1) */);
+    M2C_ERROR(/* unknown instruction: ldr $a1, 0x10($s1) */);
+    M2C_ERROR(/* unknown instruction: ldl $a2, 0x1f($s1) */);
+    M2C_ERROR(/* unknown instruction: ldr $a2, 0x18($s1) */);
+    M2C_ERROR(/* unknown instruction: sdl $v1, 0x7($s2) */);
+    M2C_ERROR(/* unknown instruction: sdr $v1, ($s2) */);
+    M2C_ERROR(/* unknown instruction: sdl $a0, 0xf($s2) */);
+    M2C_ERROR(/* unknown instruction: sdr $a0, 0x8($s2) */);
+    M2C_ERROR(/* unknown instruction: sdl $a1, 0x17($s2) */);
+    M2C_ERROR(/* unknown instruction: sdr $a1, 0x10($s2) */);
+    M2C_ERROR(/* unknown instruction: sdl $a2, 0x1f($s2) */);
+    M2C_ERROR(/* unknown instruction: sdr $a2, 0x18($s2) */);
+}

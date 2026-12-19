@@ -1,0 +1,1 @@
+extern s32 _printf(s32,s64*); extern s32 D_00415AA4; extern s32 deci2Putchar; void scePrintf(s32 fmt,s64 a1,s64 a2,s64 a3,s64 a4,s64 a5,s64 a6,s64 a7){s64 args[7]; s32 old=D_00415AA4; args[0]=a1;args[1]=a2;args[2]=a3;args[3]=a4;args[4]=a5;args[5]=a6;args[6]=a7; D_00415AA4=(s32)&deci2Putchar; _printf(fmt,args); D_00415AA4=old; }

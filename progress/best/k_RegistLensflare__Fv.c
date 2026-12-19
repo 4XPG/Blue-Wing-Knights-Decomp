@@ -1,0 +1,38 @@
+extern char D_0048EFC0[];
+extern char D_0048EFD0[];
+extern char D_0048F000[];
+extern char D_0048F030[];
+extern void *D_1E4F028;
+extern void *D_1E4F02C;
+extern void *D_1E4F030;
+extern int D_1E4FB90;
+extern int D_1E4FB94;
+extern int D_1E4FB98;
+extern int D_1E4FB9C;
+extern int D_1E4FBA0;
+extern int D_1E4FBA4;
+extern "C" void dummyx(void);
+void dzPackSetCurrentGroup(const char *);
+int dzPackRegistFile(void **, const char *);
+void k_addTexsize(unsigned int);
+void k_RegistLensflare(void) {
+    int temp;
+    int temp2;
+    int temp3;
+    dzPackSetCurrentGroup(D_0048EFC0);
+    D_1E4F028 = 0;
+    temp = dzPackRegistFile(&D_1E4F028, D_0048EFD0);
+    D_1E4FB94 = temp;
+    D_1E4FB90 = (int)D_1E4F028;
+    k_addTexsize(temp);
+    D_1E4F02C = 0;
+    temp2 = dzPackRegistFile(&D_1E4F02C, D_0048F000);
+    D_1E4FB9C = temp2;
+    D_1E4FB98 = (int)D_1E4F02C;
+    k_addTexsize(temp2);
+    D_1E4F030 = 0;
+    temp3 = dzPackRegistFile(&D_1E4F030, D_0048F030);
+    D_1E4FBA4 = temp3;
+    D_1E4FBA0 = (int)D_1E4F030;
+    k_addTexsize(temp3);
+}

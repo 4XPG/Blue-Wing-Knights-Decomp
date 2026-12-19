@@ -1,0 +1,8 @@
+extern void MPS_GetLastSysHd(s32, void *);
+extern void *sfmps_GetHd(void);
+extern void MEM_Copy(void *, void *, s32, s32);
+void sfmps_SetMpsRaw(s32 a0, void *a1, void *a2, s32 a3) { s32 *p=(s32 *)sfmps_GetHd(); s32 t[4]; s32 n; if(!p) return; if(p[0]) return; MPS_GetLastSysHd(a0,t); n=a3; if(n>=177)n=176; if(t[3]>0) { *(s32 *)((char *)p+0x184)=n; MEM_Copy((char *)p+0x24,a1,n,n); } else { if(t[2]<=0)return; *(s32 *)((char *)p+0x188)=n; MEM_Copy((char *)p+0xD4,a1,n,n); } }
+void SFD_MakeRfbInfo(void *arg0, void *arg1) { s32 x=*(s32*)arg0, y=*((s32*)arg0+1); s32 a=x+15; s32 w=(a<0?x+30:a)>>4; s32 b=y+15; s32 h=(b<0?y+30:b)>>4; s32 xx=w*16; s32 yy=w*8; s32 cw=((xx+63<0?xx+126:xx+63)>>6); s32 ch=((yy+63<0?yy+126:yy+63)>>6); s32 hh=((b<0?y+30:b)>>4); s32 z=*((s32*)((char*)arg0+32)); s32 v=z+(cw*hh<<10); *(s32*)arg1=v; *((s32*)arg1+1)=v+(ch*hh<<9); *((s32*)arg1+2)=z; *((s16*)((char*)arg1+12))=ch<<6; *((s16*)((char*)arg1+14))=cw<<6; }
+void SFD_CalcYccPlane(s32 a0,s32 a1,s32 a2,void *p) { s32 a=a1+15; s32 w=(a<0?a1+30:a)>>4; s32 x=w*16, y=w*8; s32 b=a2+15; s32 h=(b<0?a2+30:b)>>4; s32 cw=(x+63<0?x+126:x+63)>>6; s32 ch=(y+63<0?y+126:y+63)>>6; s32 v=a0+(cw*h<<10); *(s32*)p=v; *((s32*)p+1)=v+(ch*h<<9); *((s32*)p+2)=a0; *((s16*)((char*)p+12))=ch<<6; *((s16*)((char*)p+14))=cw<<6; }
+extern s32 MPV_SetCond(s32,s32,s32); extern s32 SFLIB_CheckHn(void); extern void SFLIB_SetErr(void*,s32);
+void SFD_SetMpvCond(void *a0,s32 a1,s32 a2) { s32 v=0; if(a0) { if(SFLIB_CheckHn()) return SFLIB_SetErr(0,(s32)0xFF000181); v=**(s32**)((char*)a0+0x1B30); } if(MPV_SetCond(v,a1,a1==5?0:a2)) return SFLIB_SetErr(a0,(s32)0xFF000F12); }

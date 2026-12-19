@@ -1,0 +1,1 @@
+extern void *getElemInfPtr(s32, u8); extern s32 isEnableVidFtr(u8, void *); s32 SFH_AnlyFtrShcFixFlg(s32 arg0, u8 arg1, s32 *arg2) { void *p=getElemInfPtr(arg0,arg1); if(!p) return 0; if(!isEnableVidFtr(arg1,p)) return 0; u32 x=(u32)(*(u8 *)((char *)p+0x23) & 0x10); *arg2 = (0u < x); return 1; }

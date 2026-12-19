@@ -1,0 +1,6 @@
+extern s32 M2VLIB_CheckHn(void *); extern void m2vlib_SetCondAll(s32, void *); extern void M2VERR_SetCode(s32, s32); extern char M2V_MbCbFn[16]; extern char D_1BDB7F8[];
+void m2v_SetCond(s32 h, s32 cond, void *cb) { char *p; if (cond==8 && cb==0) cb=M2V_MbCbFn; if (h==0) { m2vlib_SetCondAll(cond,cb); p=D_1BDB7F8; } else { if (M2VLIB_CheckHn((void *)h)!=0) { M2VERR_SetCode(0,0xFF030202); return; } p=(char *)h+0x18; } *(void **)(p+cond*4)=cb; }
+extern s32 MPSLIB_CheckHn(void); extern void MPSLIB_SetErr(s32,s32);
+void MPS_GetPackHd(void *a, void *b) { unsigned long long t; if(MPSLIB_CheckHn()!=0){ MPSLIB_SetErr(0,0xFF020201); return;} t=*(unsigned long long *)((char *)a+0x14); *(unsigned long long *)b=t; *(s32 *)((char *)b+8)=*(s32 *)((char *)a+0x1C); }
+void MPS_GetSysHd(void *a, void *b, s32 c) { unsigned long long *src; unsigned long long *dst; if(MPSLIB_CheckHn()!=0){MPSLIB_SetErr(0,0xFF020202);return;} src=(unsigned long long *)((char *)a+(c<<5)+0x40); dst=(unsigned long long *)b; dst[0]=src[0]; dst[1]=src[1]; dst[2]=src[2]; dst[3]=src[3]; }
+void MPS_GetLastSysHd(void *a, void *b) { unsigned long long *src; unsigned long long *dst; if(MPSLIB_CheckHn()!=0){MPSLIB_SetErr(0,0xFF020202);return;} src=(unsigned long long *)((char *)a+0x20); dst=(unsigned long long *)b; dst[0]=src[0]; dst[1]=src[1]; dst[2]=src[2]; dst[3]=src[3]; }
